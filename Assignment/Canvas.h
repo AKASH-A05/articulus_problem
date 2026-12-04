@@ -37,6 +37,8 @@ public:
     //! \param x        Mouse X coordinate in pixels.
     //! \param y        Mouse Y coordinate in pixels.
     virtual void onMouseButton(int button, int state, int x, int y) = 0;
+    // Receive mouse movement while a button is pressed.
+    virtual void onMouseMove(int x, int y) = 0;
     //! Access the singleton canvas instance.
     static Canvas& GetInstance();
 protected:
@@ -66,7 +68,9 @@ protected:
     //! \param red      Red component of the RGB color (0-255).
     //! \param green    Green component of the RGB color (0-255).
     //! \param blue     Blue component of the RGB color (0-255).
-    void drawCircle(GLint cx, GLint cy, GLuint radius, GLubyte red, GLubyte green, GLubyte blue);
+    void drawCircle(GLint cx, GLint cy, GLuint radius,
+        GLubyte red, GLubyte green, GLubyte blue,
+        GLfloat lineWidth = 1.3f);
     //! Set the singleton canvas instance.
     static void SetInstance(Canvas* instance);
 protected:

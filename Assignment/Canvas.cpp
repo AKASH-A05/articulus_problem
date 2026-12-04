@@ -33,12 +33,14 @@ void Canvas::drawPoint(GLint cx, GLint cy, GLubyte red, GLubyte green, GLubyte b
     glEnd();
 }
 
-void Canvas::drawCircle(GLint cx, GLint cy, GLuint radius, GLubyte red, GLubyte green, GLubyte blue)
-{
+void Canvas::drawCircle(GLint cx, GLint cy, GLuint radius,
+    GLubyte red, GLubyte green, GLubyte blue,
+    GLfloat lineWidth) {
     static const int numSlices = 72;
     static const GLfloat deltaAngle = 2.0f * std::atan2f(0.0f, -1.0f) / numSlices;
     cy = _height - cy;
     glColor3ub(red, green, blue);
+    glLineWidth(lineWidth);
     glBegin(GL_LINE_LOOP);
     GLfloat angle = 0.0f;
     for (int i = 0; i < numSlices; ++i, angle += deltaAngle) {
@@ -89,6 +91,11 @@ void MouseFunc(int button, int state, int x, int y)
     Canvas::GetInstance().onMouseButton(button, state, x, y);
 }
 
+void MotionFunc(int x, int y)
+{
+    Canvas::GetInstance().onMouseMove(x, y);
+}
+
 void KeyboardFunc(unsigned char key, int x, int y)
 {
     Canvas::GetInstance().onKeyboard(key, x, y);
@@ -117,5 +124,6 @@ void Canvas::create(GLuint width, GLuint height, const std::string& title)
     glutReshapeFunc(ReshapeFunc);
     glutKeyboardFunc(KeyboardFunc);
     glutMouseFunc(MouseFunc);
+    glutMotionFunc(MotionFunc);
     Canvas::SetInstance(this);
 }
